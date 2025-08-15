@@ -31,6 +31,10 @@ def load_reservoirs(self, config: Benedict, parameters: Parameters) -> None:
     # load reservoir variables
     for key, value in config.get('water_management.reservoirs.parameters.variables').items():
         setattr(self, key, reservoirs[value].values)
+    
+    #conver minimum storage from millions m^3 to m^3
+    if hasattr(self, 'reservoir_minimum_storage_mcm'):
+        self.reservoir_minimum_storage_m3 = self.reservoir_minimum_storage_mcm * 1.0e6
 
     # correct the fields with different units
     # surface area from km^2 to m^2

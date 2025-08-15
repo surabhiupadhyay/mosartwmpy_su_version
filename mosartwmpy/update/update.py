@@ -232,6 +232,8 @@ def update(state: State, grid: Grid, parameters: Parameters, config: Benedict, c
                     grid.reservoir_streamflow_schedule.sel({'month': current_time.month}).values,
                     state.reservoir_storage,
                     parameters.reservoir_runoff_capacity_parameter,
+                    grid.reservoir_has_minimum_storage,
+                    grid.reservoir_minimum_storage_m3,
                 )
 
             # update flow

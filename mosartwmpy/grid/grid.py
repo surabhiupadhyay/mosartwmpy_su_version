@@ -102,6 +102,9 @@ class Grid:
     reservoir_release_min: np.ndarray = np.empty(0)
     reservoir_release_p_one: np.ndarray = np.empty(0)
     reservoir_release_p_two: np.ndarray = np.empty(0)
+    reservoir_has_minimum_storage: np.ndarray = np.empty(0)
+    reservoir_minimum_storage_mcm: np.ndarray = np.empty(0)
+    reservoir_minimum_storage_m3: np.ndarray = np.empty(0)
     reservoir_behavior: np.ndarray = np.empty(0)
     reservoir_dependency_database: pd.DataFrame = pd.DataFrame()
     grid_index_to_reservoirs_map: Dict = Dict.empty(

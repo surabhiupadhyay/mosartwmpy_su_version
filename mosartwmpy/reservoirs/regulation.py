@@ -9,7 +9,8 @@ from numba.typed import List, Dict
     "void("
         "int64, float64,"
         "int64[:], float64[:], float64[:], float64[:],"
-        "boolean[:], float64[:], float64[:], float64[:], float64[:], float64[:], float64"
+        "boolean[:], float64[:], float64[:], float64[:], float64[:], float64[:],"
+        "float64, float64[:], float64[:]"
     ")",
     nopython=True,
     nogil=True,
@@ -29,6 +30,8 @@ def regulation(
     reservoir_mean_inflow,
     reservoir_storage,
     reservoir_runoff_capacity_parameter,
+    reservoir_has_minimum_storage,
+    reservoir_minimum_storage_m3
 ):
     """Regulates the flow across the reservoirs."""
 
@@ -43,7 +46,11 @@ def regulation(
             evaporation = 1e6 * reservoir_potential_evaporation[i] * delta_t * reservoir_surface_area[i]
 
             minimum_flow = reservoir_runoff_capacity_parameter * reservoir_mean_inflow[i] * delta_t
-            minimum_storage = reservoir_runoff_capacity_parameter * reservoir_storage_capacity[i]
+            if reservoir_has_minimum_storage[i] == 1: 
+                minimum_storage = reservoir_minimum_storage_m3[i] 
+            else:
+                minimum_storage = reservoir_runoff_capacity_parameter * reservoir_storage_capacity[i]
+
             maximum_storage = reservoir_storage_capacity[i]
 
             has_excess_storage = (inflow_volume + reservoir_storage[i] - outflow_volume - evaporation) >= maximum_storage
